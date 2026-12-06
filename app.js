@@ -78,8 +78,6 @@ function inputs() {
   return {
     language: $("language")?.value || "English",
     eventType: finalEventType,
-    tone: $("tone")?.value || "Premium & Professional",
-    length: $("length")?.value || "Short",
     likedMost: clean($("likedMost")?.value),
     specialMention: clean($("specialMention")?.value),
     foodRating,
@@ -87,143 +85,200 @@ function inputs() {
   };
 }
 
+
+// Each version uses a different sentence pattern and wording. All claims are
+// limited to the event, ratings, and details entered by the customer.
+let versionIndex = Math.floor(Math.random() * 12);
+
+function chooseVersion(items, offset = 0) {
+  return items[(versionIndex + offset) % items.length];
+}
+
 function eventLine(eventType) {
   const typedEvent = clean(eventType);
   if (!typedEvent) return "";
   const event = typedEvent.toLowerCase();
+  let options;
 
   if (event.includes("engagement")) {
-    return pick([
-      "We booked Shreevallabh Caterers for an engagement function.",
-      "For our engagement ceremony, we selected Shreevallabh Caterers."
-    ]);
+    options = [
+      "We chose Shreevallabh Caterers for our engagement ceremony.",
+      "Shreevallabh Caterers looked after the catering for our engagement.",
+      "For our engagement function, we went with Shreevallabh Caterers.",
+      "Our engagement celebration was catered by Shreevallabh Caterers."
+    ];
+  } else if (event.includes("birthday")) {
+    options = [
+      "We chose Shreevallabh Caterers for a birthday celebration.",
+      "Shreevallabh Caterers handled the catering for our birthday function.",
+      "For the birthday event, we booked Shreevallabh Caterers.",
+      "We had Shreevallabh Caterers cater our birthday celebration."
+    ];
+  } else if (event.includes("corporate") || event.includes("office")) {
+    options = [
+      "We booked Shreevallabh Caterers for our corporate event.",
+      "Shreevallabh Caterers managed the catering for our office function.",
+      "For our corporate gathering, we chose Shreevallabh Caterers.",
+      "Our office event was catered by Shreevallabh Caterers."
+    ];
+  } else if (event.includes("house")) {
+    options = [
+      "We chose Shreevallabh Caterers for our housewarming.",
+      "Shreevallabh Caterers provided the catering for our housewarming function.",
+      "For our housewarming celebration, we booked Shreevallabh Caterers.",
+      "We had Shreevallabh Caterers take care of the catering for our housewarming."
+    ];
+  } else if (event.includes("party")) {
+    options = [
+      "We booked Shreevallabh Caterers for our party.",
+      "Shreevallabh Caterers handled the catering for our celebration.",
+      "For the party, we chose Shreevallabh Caterers.",
+      "We had Shreevallabh Caterers cater our event."
+    ];
+  } else {
+    options = [
+      `We chose Shreevallabh Caterers for our ${typedEvent}.`,
+      `Shreevallabh Caterers provided the catering for our ${typedEvent}.`,
+      `For our ${typedEvent}, we booked Shreevallabh Caterers.`,
+      `Our ${typedEvent} was catered by Shreevallabh Caterers.`
+    ];
   }
-  if (event.includes("birthday")) {
-    return pick([
-      "We used Shreevallabh Caterers for a birthday celebration.",
-      "For a birthday function at home, we booked Shreevallabh Caterers."
-    ]);
-  }
-  if (event.includes("corporate") || event.includes("office")) {
-    return pick([
-      "We booked Shreevallabh Caterers for a corporate event.",
-      "For our office event, Shreevallabh Caterers managed the food arrangements."
-    ]);
-  }
-  if (event.includes("house")) {
-    return pick([
-      "We booked Shreevallabh Caterers for a housewarming function.",
-      "For our housewarming, Shreevallabh Caterers handled the catering nicely."
-    ]);
-  }
-  if (event.includes("party")) {
-    return pick([
-      "We booked Shreevallabh Caterers for a party.",
-      "For our party, Shreevallabh Caterers handled the catering arrangements well.",
-      "We used Shreevallabh Caterers for a party and had a good overall experience."
-    ]);
-  }
-  return `We booked Shreevallabh Caterers for our ${typedEvent}.`;
+  return chooseVersion(options, 0);
 }
 
 function foodSentence(rating) {
-  if (rating >= 5) return pick([
-    "The food was fresh, tasty, and many guests appreciated the taste.",
-    "Food quality was excellent, and the menu was enjoyed by almost everyone.",
-    "The taste, freshness, and presentation of the food were really good."
-  ]);
-  if (rating === 4) return pick([
-    "The food was good overall and most guests enjoyed it.",
-    "Food taste was nice, with only small scope for improvement.",
-    "Overall food quality was quite good and satisfying."
-  ]);
-  if (rating === 3) return pick([
-    "The food was decent overall, though a few items could have been better.",
-    "Food quality was satisfactory, with some dishes better than others."
-  ]);
-  return pick([
-    "The food was manageable, but there is definitely room for improvement.",
-    "Some food items were okay, while a few things could be improved next time."
-  ]);
+  if (rating >= 5) return chooseVersion([
+    "The food quality was excellent.",
+    "We were very happy with the taste and quality of the food.",
+    "The food was fresh and full of flavour.",
+    "The overall food quality really stood out.",
+    "We were pleased with the food and its presentation.",
+    "The food was one of the strongest parts of our experience."
+  ], 1);
+  if (rating === 4) return chooseVersion([
+    "The food was good and we enjoyed it.",
+    "We were satisfied with the food quality and taste.",
+    "The food was enjoyable overall.",
+    "The food quality was quite good.",
+    "We had a good experience with the food.",
+    "The food was well received from our point of view."
+  ], 1);
+  if (rating === 3) return chooseVersion([
+    "The food was satisfactory, although a few things could be better.",
+    "The food was decent overall, with some room for improvement.",
+    "Our experience with the food was average.",
+    "The food was acceptable, but we expected a little more.",
+    "Some aspects of the food could be improved."
+  ], 1);
+  return chooseVersion([
+    "We felt the food quality needs improvement.",
+    "The food did not fully meet our expectations.",
+    "There is room to improve the taste and overall food quality.",
+    "Our experience with the food was below expectations."
+  ], 1);
 }
 
 function serviceSentence(rating) {
-  if (rating >= 5) return pick([
-    "The service staff was polite, punctual, and managed everything smoothly.",
-    "Service was well coordinated, and the team was helpful throughout the event.",
-    "The team handled the setup and serving very professionally."
-  ]);
-  if (rating === 4) return pick([
-    "The service was good and the staff was cooperative.",
-    "The team managed the arrangements well overall.",
-    "Service was smooth, with only minor areas that can be improved."
-  ]);
-  if (rating === 3) return pick([
-    "Service was satisfactory, though coordination could be a little better.",
-    "The staff was cooperative, but the overall service can be improved further."
-  ]);
-  return pick([
-    "Service could have been better in a few areas, but the team did support the event.",
-    "There is scope to improve service coordination for future events."
-  ]);
+  if (rating >= 5) return chooseVersion([
+    "The service was excellent.",
+    "The team provided very good service throughout.",
+    "We were happy with the way the service was handled.",
+    "The staff was helpful and the service was smooth.",
+    "The service team handled things professionally.",
+    "We appreciated the quality of service from the team."
+  ], 2);
+  if (rating === 4) return chooseVersion([
+    "The service was good overall.",
+    "The team was cooperative and helpful.",
+    "We were satisfied with the service.",
+    "Service was handled well, with only minor scope for improvement.",
+    "The service experience was pleasant."
+  ], 2);
+  if (rating === 3) return chooseVersion([
+    "The service was satisfactory, though coordination could improve.",
+    "The team was cooperative, but some aspects of service need attention.",
+    "Our service experience was average.",
+    "There is some scope to improve the service and coordination."
+  ], 2);
+  return chooseVersion([
+    "The service needs improvement.",
+    "We were not fully satisfied with the service.",
+    "The service experience fell short of our expectations.",
+    "Better coordination and attention to service would improve the experience."
+  ], 2);
 }
 
 function highlightSentence(data) {
   const parts = [];
   if (data.likedMost) {
-    parts.push(pick([
-      `We especially liked ${data.likedMost}.`,
-      `A good part of the experience was ${data.likedMost}.`,
-      `What stood out for us was ${data.likedMost}.`
-    ]));
+    parts.push(chooseVersion([
+      `What we liked most was ${data.likedMost}.`,
+      `A highlight for us was ${data.likedMost}.`,
+      `We especially appreciated ${data.likedMost}.`,
+      `One thing we particularly liked was ${data.likedMost}.`,
+      `Our favourite part of the experience was ${data.likedMost}.`
+    ], 3));
   }
   if (data.specialMention) {
-    parts.push(pick([
-      `${data.specialMention} was also appreciated by guests.`,
-      `The ${data.specialMention} was a nice highlight.`,
-      `A special mention for ${data.specialMention}.`
-    ]));
+    parts.push(chooseVersion([
+      `We would also like to mention ${data.specialMention}.`,
+      `${data.specialMention} was another point worth mentioning.`,
+      `A special mention goes to ${data.specialMention}.`,
+      `We also appreciated ${data.specialMention}.`
+    ], 4));
   }
   return parts.join(" ");
 }
 
 function closingSentence(data) {
-  const good = data.foodRating >= 4 && data.serviceRating >= 4;
-  if (good) return pick([
-    "Overall, it felt like a smooth and pleasant catering experience.",
-    "Overall, we were happy with the arrangements and would recommend them for similar functions.",
-    "Thank you to the team for making the function easier to manage and more memorable."
-  ]);
-  return pick([
-    "Overall, the experience was decent, and with a few improvements it can become even better.",
-    "We appreciate the effort from the team and hope the small improvement areas are taken positively.",
-    "Overall, it was a satisfactory experience with some good parts and some scope for improvement."
-  ]);
+  if (data.foodRating >= 4 && data.serviceRating >= 4) {
+    return chooseVersion([
+      "Overall, we had a positive experience.",
+      "Overall, we were pleased with the catering.",
+      "We are happy with our overall experience.",
+      "Thank you to the team for their efforts.",
+      "Overall, the experience was good."
+    ], 5);
+  }
+  if (data.foodRating <= 2 || data.serviceRating <= 2) {
+    return chooseVersion([
+      "We hope these areas can be improved for future events.",
+      "We hope the feedback will help improve the experience.",
+      "With some improvements, the overall service could be better."
+    ], 5);
+  }
+  return chooseVersion([
+    "Overall, the experience was satisfactory, with some room for improvement.",
+    "There were some good points, along with a few areas that could be better.",
+    "We hope to see improvement in the areas mentioned."
+  ], 5);
 }
 
 function englishReview(data) {
-  const pieces = [
-    eventLine(data.eventType),
-    foodSentence(data.foodRating),
-    serviceSentence(data.serviceRating),
-    highlightSentence(data),
-    closingSentence(data)
-  ].filter(Boolean);
+  const event = eventLine(data.eventType);
+  const food = foodSentence(data.foodRating);
+  const service = serviceSentence(data.serviceRating);
+  const highlight = highlightSentence(data);
+  const closing = closingSentence(data);
+  const patterns = [
+    [event, food, service, highlight, closing],
+    [food, event, highlight, service, closing],
+    [event, highlight, service, food, closing],
+    [service, event, food, highlight, closing],
+    [highlight, event, food, service, closing],
+    [event, food, highlight, closing, service],
+    [food, service, event, highlight, closing],
+    [event, service, highlight, food, closing],
+    [service, food, highlight, event, closing],
+    [highlight, food, event, service, closing],
+    [event, highlight, food, closing, service],
+    [food, event, service, closing, highlight]
+  ];
 
-  let review = pieces.join(" ");
-  if (data.tone === "Short & Simple" || data.length === "Short") {
-    review = pieces.slice(0, 3).join(" ") + " " + closingSentence(data);
-  }
-  if (data.tone === "Highly Emotional" && data.foodRating >= 4 && data.serviceRating >= 4) {
-    review += " It genuinely helped us enjoy the occasion without worrying too much about the arrangements.";
-  }
-  if (data.tone === "Royal Wedding Style" && data.foodRating >= 4 && data.serviceRating >= 4) {
-    review = review.replace("good experience", "premium experience").replace("nice highlight", "premium highlight");
-  }
-  if (data.length === "Detailed") {
-    review += " The review is based on our actual experience with the food, service, and overall event support.";
-  }
-  return review.replace(/\s+/g, " ").trim();
+  // Always create a complete, natural-length draft. New Version varies
+  // the sentence structure and phrasing without tone/length settings.
+  const pieces = patterns[versionIndex % patterns.length].filter(Boolean);
+  return pieces.join(" ").replace(/\\s+/g, " ").trim();
 }
 
 function localReview(data) {
@@ -248,6 +303,8 @@ function localReview(data) {
 
 function generate(useLast = false) {
   const data = useLast && lastData ? lastData : inputs();
+  if (!useLast) versionIndex = Math.floor(Math.random() * 12);
+  else versionIndex = (versionIndex + 1) % 12;
   lastData = data;
   $("reviewOutput").value = localReview(data);
   $("formScreen").classList.add("hidden");
