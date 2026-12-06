@@ -17,24 +17,25 @@
 <section id="formScreen" class="grid">
 <div class="panel">
 <h2>Customer Details</h2>
-<label>Event Type <span>optional</span></label>
-<select id="eventType"><option>Engagement</option><option>Birthday</option><option>Corporate Event</option><option>Housewarming</option><option>Party</option><option>Other</option></select>
-<input id="customEventType" type="text" placeholder="Enter event type" hidden>
-<p class="hint">Use this only to add context the customer confirms.</p>
+<label>Language</label><select id="language"><option>English</option><option>Hindi</option><option>Gujarati</option><option>Marathi</option></select>
+<label>Event Type</label><select id="eventType"><option>Engagement</option><option>Birthday</option><option>Corporate Event</option><option>Housewarming</option><option>Party</option><option>Other</option></select>
+<label>Review Tone</label><select id="tone"><option>Premium & Professional</option><option>Warm & Family Friendly</option><option>Short & Simple</option><option>Royal Wedding Style</option><option>Highly Emotional</option></select>
+<label>Review Length</label><select id="length"><option>Short</option><option>Medium</option><option>Detailed</option></select>
 </div>
 <div class="panel">
-<h2>Customer's Own Feedback</h2>
-<label>What did the customer actually experience?</label>
-<textarea id="customerFeedback" required rows="7" placeholder="Enter the customer's own comments or notes here. Include only details they personally confirm—for example, what they ordered, what they liked, and any issues they experienced."></textarea>
-<button id="generateBtn" class="primary">✨ Prepare Review Draft</button>
-<p class="hint">The draft keeps the customer's wording. It does not invent star ratings, dishes, guest reactions, or claims. The customer should review, edit, and post it themselves.</p>
+<h2>Ratings & Highlights</h2>
+<div class="rating"><b>Food Quality</b><div id="foodStars" class="stars"></div></div>
+<div class="rating"><b>Service Quality</b><div id="serviceStars" class="stars"></div></div>
+<label>What did the customer like most?</label><textarea id="likedMost" placeholder="Example: food was tasty, service was fast, staff was polite, guests liked sweets"></textarea>
+<label>Specific dish / service mention <span>optional</span></label><input id="specialMention" placeholder="Example: live counter, Gujarati thali, sweets, punctual setup">
+<button id="generateBtn" class="primary">✨ Generate Human-Style Review</button>
+<p class="hint">Lower ratings create polite, balanced reviews instead of fake 5-star language.</p>
 </div>
 </section>
 <section id="resultScreen" class="result hidden">
-<div class="top"><div><p class="tag">Customer Feedback Draft</p><h2>Review and edit with the customer</h2></div><button id="againBtn" class="secondary small">↺ Edit Details</button></div>
-<textarea id="reviewOutput" aria-label="Editable customer review draft"></textarea>
-<div class="actions"><button id="copyGoogleBtn">📋 Copy Draft & Open Google Reviews</button></div>
-<p class="hint">Opening Google does not submit the review. The customer must check the wording and post it from their own account.</p>
+<div class="top"><div><p class="tag">Generated Review</p><h2>Your ready-to-post review</h2></div><button id="againBtn" class="secondary small">↺ Edit Details</button></div>
+<textarea id="reviewOutput"></textarea>
+<div class="actions"><button id="freshBtn">✨ New Version</button><button id="copyGoogleBtn">📋 Copy Review & Post on Google</button></div>
 </section>
 </section>
 </main>
